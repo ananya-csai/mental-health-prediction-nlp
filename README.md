@@ -1,318 +1,93 @@
-# 🧠 Mental Health Prediction using NLP and Machine Learning
+<div align="center">
 
-## 📌 Project Overview
+# 🧠 Mental Health Text Classification
 
-Mental health disorders such as depression have become increasingly prevalent worldwide. Early detection and intervention can significantly improve outcomes and provide timely support to individuals at risk.
+**Detecting depression-related language in Reddit posts with TF-IDF and classic ML, plus a small Streamlit demo.**
 
-This project leverages **Natural Language Processing (NLP)** and **Machine Learning** techniques to automatically identify depression-related patterns from textual social media content. Using a dataset of Reddit posts, multiple machine learning models were trained and evaluated to classify whether a given text indicates signs of depression.
+![Python](https://img.shields.io/badge/Python-3-264653?style=flat-square&logo=python&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-TF--IDF%20%2B%20ML-2a9d8f?style=flat-square&logo=scikit-learn&logoColor=white)
+![Streamlit](https://img.shields.io/badge/demo-Streamlit-e76f51?style=flat-square&logo=streamlit&logoColor=white)
+![Accuracy](https://img.shields.io/badge/best%20accuracy-95.6%25-f4a261?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-e9c46a?style=flat-square)
 
-The project includes:
-
-- Exploratory Data Analysis (EDA)
-- Text Preprocessing and Cleaning
-- TF-IDF Feature Engineering
-- Machine Learning Model Training
-- Model Evaluation and Comparison
-- Streamlit-based Prediction Application
-- Model Serialization using Pickle
+</div>
 
 ---
 
-## 🎯 Objectives
+## 📌 In short
 
-- Analyze depression-related textual data from Reddit.
-- Explore patterns and characteristics within mental health discussions.
-- Convert unstructured text into numerical representations using TF-IDF.
-- Train and compare multiple machine learning algorithms.
-- Build an interactive application for real-time depression prediction.
-- Demonstrate practical applications of NLP in healthcare and mental health analytics.
+- **Data:** 7,731 Reddit posts, labelled depression (3,831) or not (3,900)
+- **Features:** TF-IDF over the 5,000 most frequent words
+- **Models:** Multinomial Naive Bayes, Logistic Regression, Random Forest
+- **Best result:** Random Forest, **95.6% test accuracy**; the saved model powers the demo app
 
----
+> ⚠️ This is a student NLP project, not a diagnostic tool.
 
-## 📂 Dataset Information
+## 📊 Results
 
-**Dataset:** Reddit Depression Dataset
+Test set: 1,547 posts (20% split, `random_state=42`).
 
-| Feature | Description |
-|----------|------------|
-| clean_text | Preprocessed Reddit post/comment text |
-| is_depression | Target variable (0 = Non-Depression, 1 = Depression) |
+| Model | Accuracy | Precision (depression) | Recall (depression) |
+|:--|:--:|:--:|:--:|
+| Multinomial Naive Bayes | 88.9% | 0.83 | 0.98 |
+| Logistic Regression | 95.4% | 0.98 | 0.92 |
+| **Random Forest** | **95.6%** | **1.00** | **0.91** |
 
-### Dataset Statistics
+<p align="center"><img src="images/results.png" width="90%" alt="Accuracy of the three models and the Random Forest confusion matrix"></p>
 
-- Total Records: **7,731**
-- Features: **2**
-- Classes: Balanced Dataset
-    - Non-Depression: 3,900
-    - Depression: 3,831
+The Random Forest almost never raises a false alarm (3 out of 783 normal posts), but it misses about 9% of depression posts (65 out of 764).
 
----
+## 🔍 What the data looks like
 
-## 🛠️ Tech Stack
+<p align="center">
+  <img src="images/class_distribution.png" width="45%" alt="Number of depression and non-depression posts">
+  <img src="images/length_vs_label.png" width="45%" alt="Post length by label">
+</p>
 
-### Programming Language
+The two classes are balanced, but their lengths are very different: non-depression posts have a median of **13 words**, while depression posts have a median of **78 words**. Part of the high accuracy probably comes from this length gap rather than from understanding the text itself (see limitations).
 
-- Python
-
-### Data Analysis
-
-- Pandas
-- NumPy
-
-### Data Visualization
-
-- Matplotlib
-- Seaborn
-
-### Natural Language Processing
-
-- Regular Expressions (Regex)
-- TF-IDF Vectorization
-
-### Machine Learning
-
-- Multinomial Naive Bayes
-- Logistic Regression
-- Random Forest Classifier
-
-### Model Deployment
-
-- Streamlit
-- Pickle
-
-### Development Environment
-
-- Jupyter Notebook
-
----
-
-## 🔄 Project Workflow
-
-### 1️⃣ Data Collection
-
-- Loaded Reddit depression dataset.
-- Verified dataset dimensions and structure.
-
-### 2️⃣ Exploratory Data Analysis (EDA)
-
-Performed:
-
-- Dataset overview
-- Class distribution analysis
-- Text length analysis
-- Depression vs Non-Depression comparison
-
-### 3️⃣ Text Preprocessing
-
-Implemented:
-
-- Lowercase conversion
-- URL removal
-- Special character removal
-- Text cleaning using Regular Expressions
-
-### 4️⃣ Feature Engineering
-
-Used:
-
-```python
-TF-IDF Vectorizer
-```
-
-Configuration:
-
-```python
-max_features = 5000
-```
-
-Resulting Feature Matrix:
-
-```text
-(7731, 5000)
-```
-
-### 5️⃣ Model Training
-
-Three machine learning models were trained:
-
-1. Multinomial Naive Bayes
-2. Logistic Regression
-3. Random Forest Classifier
-
-### 6️⃣ Model Evaluation
-
-Models were evaluated using:
-
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- Confusion Matrix
-
-### 7️⃣ Deployment
-
-- Trained model serialized using Pickle.
-- Interactive Streamlit application developed for real-time predictions.
-
----
-
-## 📊 Exploratory Data Analysis
-
-### Class Distribution
-
-The dataset is well balanced between depression and non-depression classes.
-
-### Text Length Analysis
-
-Analyzed post lengths to understand textual behavior across both classes.
-
-### Depression vs Text Length
-
-Observed noticeable differences in text length distributions between depression-related and non-depression posts.
-
----
-
-## 🤖 Model Performance
-
-| Model | Accuracy |
-|---------|----------|
-| Multinomial Naive Bayes | 88.88% |
-| Logistic Regression | 95.47% |
-| Random Forest Classifier | 95.47% |
-
-### Best Performing Models
-
-🏆 Logistic Regression
-
-🏆 Random Forest Classifier
-
-Both achieved approximately:
-
-```text
-95.47% Accuracy
-```
-
----
-
-## 📈 Confusion Matrix
-
-The confusion matrix was generated to analyze prediction performance and identify false positives and false negatives.
-
-The model demonstrated strong classification capability with high precision and recall across both classes.
-
----
-
-## 🚀 Streamlit Application
-
-An interactive web application was built using Streamlit.
-
-### Features
-
-- User enters text input.
-- Model preprocesses and vectorizes text.
-- Prediction generated instantly.
-- Displays whether the text indicates depression-related patterns.
-
-### Run Locally
+## 🚀 Quick start
 
 ```bash
-streamlit run app.py
+git clone https://github.com/ananya-csai/mental-health-prediction-nlp.git
+cd mental-health-prediction-nlp
+pip install -r requirements.txt
+
+streamlit run app/app.py      # demo app using the saved model
+python train_model.py         # retrain all three models, save the Random Forest, redraw images/results.png
 ```
 
----
+The full analysis (EDA, training, evaluation) is in [`notebooks/Mental_Health_Prediction.ipynb`](notebooks/Mental_Health_Prediction.ipynb).
 
-## 📁 Project Structure
+## ⚙️ How it works
 
-```text
-mental-health-prediction-nlp
-│
-├── data
-│   └── depression_dataset_reddit_cleaned.csv
-│
-├── notebooks
-│   └── Mental_Health_Prediction.ipynb
-│
-├── models
-│   ├── model.pkl
-│   └── vectorizer.pkl
-│
-├── app
-│   └── app.py
-│
-├── reports
-│   ├── final_report.pdf
-│   └── presentation.pptx
-│
-├── images
-│   ├── class_distribution.png
-│   ├── text_length_distribution.png
-│   └── confusion_matrix.png
-│
-├── train_model.py
-├── requirements.txt
-└── README.md
+1. **Cleaning:** lowercase, remove URLs, keep letters only. The same function is used in training and in the app.
+2. **Features:** `TfidfVectorizer(max_features=5000)`
+3. **Split:** 80% train / 20% test
+4. **Training:** Naive Bayes, Logistic Regression and Random Forest with default settings
+5. **Saving:** the Random Forest and the vectorizer are pickled into `models/`, and the app loads them
+
+## ⚠️ Limitations
+
+- **Length shortcut:** the length gap between classes means the model partly learns "long post means depression". In the demo, a short sentence is usually labelled not depression even when its wording is clearly negative
+- **Single source:** all posts come from Reddit, and the labels are not clinical diagnoses, so results may not carry over to other platforms
+- **Minor leakage:** the TF-IDF vocabulary is fit on all posts before the train/test split
+- **No context:** bag-of-words features ignore word order, sarcasm and negation
+
+## 📁 Project structure
+
+```
+app/app.py                     Streamlit demo
+data/                          Reddit depression dataset (CSV)
+images/                        EDA charts and results figure
+models/                        saved Random Forest + TF-IDF vectorizer
+notebooks/                     full analysis notebook
+train_model.py                 reproducible training script
+requirements.txt
 ```
 
----
+## 📄 License
 
-## 🔍 Key Findings
+MIT, see [`LICENSE`](LICENSE).
 
-- Depression-related text can be effectively classified using NLP techniques.
-- TF-IDF provides meaningful numerical representations of textual data.
-- Logistic Regression and Random Forest delivered excellent performance.
-- Machine Learning can assist in early identification of mental health concerns.
-- NLP has significant potential in healthcare analytics and mental health monitoring.
-
----
-
-## 💡 Future Improvements
-
-- Incorporate advanced NLP models such as:
-  - BERT
-  - RoBERTa
-  - DistilBERT
-
-- Deploy application on:
-  - Streamlit Cloud
-  - Render
-  - Hugging Face Spaces
-
-- Add sentiment analysis capabilities.
-
-- Integrate explainable AI techniques for model interpretability.
-
-- Build a full-scale mental health assistance platform.
-
----
-
-## 📚 Skills Demonstrated
-
-- Data Analysis
-- Exploratory Data Analysis (EDA)
-- Natural Language Processing (NLP)
-- Text Classification
-- Machine Learning
-- Model Evaluation
-- Feature Engineering
-- Streamlit Development
-- Data Visualization
-- Python Programming
-
----
-
-## 👩‍💻 Author
-
-**Ananya Shukla**
-
-Computer Science Undergraduate | AI/ML & NLP Enthusiast
-
-Interested in:
-- Artificial Intelligence
-- Machine Learning
-- Deep Learning
-- Natural Language Processing
-- Research-Oriented Projects
-
----
-
-⭐ If you found this project interesting, feel free to star the repository.
+<sub>Made by <a href="https://github.com/ananya-csai">Ananya Shukla</a> · B.Tech CSE, Manipal University Jaipur</sub>
